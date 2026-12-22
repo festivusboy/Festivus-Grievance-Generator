@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festivus Grievance Generator — Version 3</title>
+<style>
+:root{--red:#b51f2b;--gold:#f1c75b;--ink:#202020;--paper:#fffaf0}
+*{box-sizing:border-box}
+body{margin:0;background:repeating-linear-gradient(135deg,#f7f0df 0 16px,#f1e7d1 16px 32px);font-family:Georgia,serif;color:var(--ink);min-height:100vh;padding:24px}
+main{max-width:900px;margin:0 auto;background:var(--paper);border:5px solid var(--red);box-shadow:10px 10px 0 #222;padding:clamp(20px,5vw,42px)}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:.95;text-align:center;color:var(--red);margin:8px 0}
+.subtitle{text-align:center;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.pole{height:7px;background:linear-gradient(90deg,#aaa,#fff,#aaa);width:72%;margin:22px auto 28px;border-radius:5px;box-shadow:0 2px 3px #777}
+.intro{text-align:center;font-size:1.12rem;line-height:1.5}
+h2{font-size:1.25rem;color:var(--red);border-bottom:2px solid var(--gold);padding-bottom:7px;margin:28px 0 14px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+label{display:block;font-family:Arial,sans-serif;font-size:.83rem;font-weight:bold;margin-bottom:7px}
+select,input{width:100%;padding:12px;border:2px solid #333;background:white;border-radius:3px;font-size:1rem}
+.full{grid-column:1/-1}
+button{border:0;background:var(--red);color:white;font-weight:bold;font-size:1rem;padding:14px 20px;cursor:pointer;box-shadow:4px 4px 0 #222}
+button:hover{background:#8f1721;transform:translate(-1px,-1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2764a5;outline-offset:3px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.secondary{background:#333}
+.result{background:#fff;border:3px dashed #333;padding:24px;margin-top:24px;min-height:160px;display:flex;align-items:center;justify-content:center;text-align:center}
+#grievance{font-size:clamp(1.3rem,3.5vw,2rem);line-height:1.4}
+.small{font:.85rem Arial,sans-serif;color:#555;text-align:center;margin-top:12px}
+footer{text-align:center;font:.78rem Arial,sans-serif;margin-top:28px;color:#555}
+@media(max-width:580px){.controls{grid-template-columns:1fr}.full{grid-column:auto}body{padding:10px}main{box-shadow:5px 5px 0 #222}}
+</style>
+</head>
+<body>
+<main>
+<div class="subtitle">A Festivus tradition • Air your grievances</div>
+<h1>THE GRIEVANCE<br>GENERATOR</h1>
+<div class="pole" aria-hidden="true"></div>
+<p class="intro">Have you ever felt that the world is conspiring to inconvenience you in highly specific and deeply ridiculous ways? Select your ingredients. Name your culprit. Let the airing begin.</p>
+
+<h2>Build your grievance</h2>
+<section class="controls" aria-label="Grievance settings">
+<div><label for="topic">Obscure topic</label><select id="topic"><option value="random">Surprise me</option>
+<option>self-checkout machines that require supervision</option><option>the tiny plastic tab on a bread bag</option><option>parking lot arrows with commitment issues</option><option>printer menus written by a committee</option><option>hotel ice machines on mysterious floors</option><option>the unrequested tiny spoon</option><option>apps that ask to rate them before they work</option><option>mysteriously damp sleeves</option><option>the last 3% of a software update</option><option>automatic doors with trust issues</option><option>the grocery cart with one rebellious wheel</option><option>the office microwave that leaves one cold spot</option><option>QR-code menus that require a software update</option><option>the elevator button that clearly does nothing</option><option>plastic packaging that requires industrial equipment</option><option>the printer that only jams when the boss is watching</option><option>people who stop at the top of an escalator</option><option>the mysterious disappearance of matching Tupperware lids</option><option>calendar invitations with no subject line</option><option>the phrase “just circling back”</option>
+</select></div>
+<div><label for="pain">Bodily pain / discomfort</label><select id="pain"><option value="random">Surprise me</option>
+<option>a lower-back twinge with impeccable timing</option><option>a knee that predicts the weather incorrectly</option><option>a stubborn crick in the neck</option><option>a mysteriously sore shoulder</option><option>a paper cut that has become a public relations crisis</option><option>a foot cramp during a completely ordinary moment</option><option>the ache caused by sleeping at a mathematically impossible angle</option><option>a hangnail demanding executive attention</option><option>the general betrayal of standing up too quickly</option><option>an elbow that hurts for reasons classified as confidential</option><option>a stiff ankle after doing absolutely nothing athletic</option><option>the soreness that appears after carrying one grocery bag</option><option>a headache caused by an aggressively bright office light</option><option>a muscle that apparently took the day off without notice</option>
+</select></div>
+<div><label for="function">Bodily functions</label><select id="function"><option value="random">Surprise me</option>
+<option>a hiccup that refuses to respect the meeting agenda</option>
+<option>a sneeze that arrives exactly when the room goes quiet</option>
+<option>a stomach growl loud enough to request its own microphone</option>
+<option>a burp that appears during the most formal possible moment</option>
+<option>a nose that chooses the worst possible time to run</option>
+<option>a cough that interrupts every attempt at a serious announcement</option>
+<option>a yawn that becomes contagious across the entire room</option>
+<option>a sneeze that takes three business days to happen</option>
+<option>a bout of hiccups with no interest in compromise</option>
+<option>a digestive system that has scheduled a surprise committee meeting</option>
+<option>an inconvenient need to find a restroom immediately</option>
+<option>a bladder that has terrible timing during long presentations</option>
+<option>a growling stomach during a moment of absolute silence</option>
+<option>a mysterious squeaky sound from a chair that everyone blames on the wrong person</option>
+</select></div>
+<div><label for="episode">Seinfeld episode reference</label><select id="episode"><option value="random">Surprise me</option>
+<option>The Contest</option><option>The Soup Nazi</option><option>The Parking Garage</option><option>The Marine Biologist</option><option>The Junior Mint</option><option>The Bubble Boy</option><option>The Chinese Restaurant</option><option>The Puffy Shirt</option><option>The Hamptons</option><option>The Strike</option><option>The Opposite</option><option>The Muffin Tops</option><option>The Rye</option><option>The Pick</option><option>The Library</option><option>The Chicken Roaster</option><option>The Serenity Now</option><option>The Summer of George</option><option>The Boyfriend</option><option>The Invitations</option>
+</select></div>
+<div><label for="character">Seinfeld character cameo</label><select id="character"><option value="random">Surprise me</option><option>Jerry</option><option>George</option><option>Elaine</option><option>Kramer</option><option>Newman</option><option>Frank Costanza</option><option>Estelle Costanza</option><option>Uncle Leo</option><option>Mr. Peterman</option><option>J. Peterman catalog narrator</option><option>the Soup Nazi</option><option>the Bubble Boy</option></select></div>
+<div><label for="target">Who or what deserves this grievance?</label><select id="target"><option value="random">Surprise me</option><option>the general public</option><option>my coworkers</option><option>the neighbors</option><option>the city government</option><option>corporate America</option><option>the technology industry</option><option>the customer service department</option><option>the people who designed this building</option><option>the person who sent the last group email</option><option>humanity as a whole</option><option>the universe</option></select></div>
+<div><label for="severity">Grievance severity</label><select id="severity"><option value="petty">Petty</option><option value="irritating" selected>Irritating</option><option value="outrageous">Outrageous</option><option value="unforgivable">Unforgivable</option></select></div>
+<div><label for="absurdity">Absurdity level</label><select id="absurdity"><option value="1">Mildly unreasonable</option><option value="2" selected>Festivus-grade nonsense</option><option value="3">Cosmic administrative failure</option><option value="4">A raccoon has been appointed judge</option></select></div>
+<div><label for="festivus">Festivus angle</label><select id="festivus"><option value="random">Surprise me</option><option>Airing of Grievances</option><option>Feats of Strength</option><option>The aluminum pole</option><option>Festivus dinner</option><option>Festivus miracle</option></select></div>
+<div class="full"><label for="custom">Optional custom target or detail</label><input id="custom" maxlength="90" placeholder="e.g., the office microwave, Tuesday, the number  ફ"></div>
+</section>
+<div class="actions"><button id="generate">AIR THIS GRIEVANCE</button><button class="secondary" id="copy">COPY GRIEVANCE</button><button class="secondary" id="reset">RESET SETTINGS</button></div>
+<div class="result" aria-live="polite"><div id="grievance">I have a grievance with the entire concept of “just a quick question.” It has never been quick, and it has never been just one.</div></div>
+<p class="small" id="status">Every grievance is freshly assembled. No actual grievances are resolved by this process.</p>
+<footer>Festivus for the rest of us. Unofficial fan-made generator; not affiliated with Seinfeld or its rights holders.</footer>
+</main>
+<script>
+const data={
+topic:["self-checkout machines that require supervision","the tiny plastic tab on a bread bag","parking lot arrows with commitment issues","printer menus written by a committee","hotel ice machines on mysterious floors","the unrequested tiny spoon","apps that ask to rate them before they work","mysteriously damp sleeves","the last 3% of a software update","automatic doors with trust issues","the grocery cart with one rebellious wheel","the office microwave that leaves one cold spot","QR-code menus that require a software update","the elevator button that clearly does nothing","plastic packaging that requires industrial equipment","people who stop at the top of an escalator","the mysterious disappearance of matching Tupperware lids","calendar invitations with no subject line","the phrase “just circling back”"],
+pain:["a lower-back twinge with impeccable timing","a knee that predicts the weather incorrectly","a stubborn crick in the neck","a mysteriously sore shoulder","a paper cut that has become a public relations crisis","a foot cramp during a completely ordinary moment","the ache caused by sleeping at a mathematically impossible angle","a hangnail demanding executive attention","the general betrayal of standing up too quickly","an elbow that hurts for reasons classified as confidential","a stiff ankle after doing absolutely nothing athletic","the soreness that appears after carrying one grocery bag","a headache caused by an aggressively bright office light"],
+function:["a hiccup that refuses to respect the meeting agenda","a sneeze that arrives exactly when the room goes quiet","a stomach growl loud enough to request its own microphone","a burp that appears during the most formal possible moment","a nose that chooses the worst possible time to run","a cough that interrupts every attempt at a serious announcement","a yawn that becomes contagious across the entire room","a sneeze that takes three business days to happen","a bout of hiccups with no interest in compromise","a digestive system that has scheduled a surprise committee meeting","an inconvenient need to find a restroom immediately","a bladder that has terrible timing during long presentations","a growling stomach during a moment of absolute silence"],
+episode:["The Contest","The Soup Nazi","The Parking Garage","The Marine Biologist","The Junior Mint","The Bubble Boy","The Chinese Restaurant","The Puffy Shirt","The Hamptons","The Strike","The Opposite","The Muffin Tops","The Rye","The Pick","The Library","The Chicken Roaster","The Serenity Now","The Summer of George","The Boyfriend","The Invitations"],
+character:["Jerry","George","Elaine","Kramer","Newman","Frank Costanza","Estelle Costanza","Uncle Leo","Mr. Peterman","the Soup Nazi","the Bubble Boy"],
+target:["the general public","my coworkers","the neighbors","the city government","corporate America","the technology industry","the customer service department","the people who designed this building","the person who sent the last group email","humanity as a whole","the universe"],
+festivus:["Airing of Grievances","Feats of Strength","the aluminum pole","Festivus dinner","a Festivus miracle"]
+};
+const choose=a=>a[Math.floor(Math.random()*a.length)];
+function val(id,key){const v=document.getElementById(id).value;return v==="random"?choose(data[key]):v}
+const severity={
+petty:["This is a small grievance, but I refuse to let it remain small.","The matter is technically minor, which makes the disrespect even more personal."],
+irritating:["My patience has left the building, and it did not leave a forwarding address.","This has crossed the line from inconvenience into a full-time administrative burden."],
+outrageous:["I demand an inquiry, a subcommittee, and a commemorative plaque acknowledging the inconvenience.","Civilization cannot continue to operate under these conditions."],
+unforgivable:["There must be accountability. I want names, minutes, and a strongly worded certificate.","Even the aluminum pole has requested legal representation."]
+};
+const absurd={
+1:["and frankly, it is getting old.","which is mildly irritating on a weekday."],
+2:["and it has the audacity to behave as though I am the problem.","which has turned an ordinary day into a three-act procedural."],
+3:["and I suspect it is part of a larger conspiracy involving laminated signs and weak coffee.","which has caused a complete breakdown in the natural order of errands."],
+4:["and I demand that the raccoon judge convene an emergency hearing immediately.","which has destabilized the space-time continuum and possibly the neighborhood association."]
+};
+const endings=["Somewhere, a committee knows what it did.","I have shown restraint for far too long.","Even the Festivus pole is refusing to get involved.","I expect an apology, a written explanation, and a reasonably priced snack.","This grievance will be entered into the official Festivus record, which is a napkin."]
+const openings=["I have a grievance with","I would like to formally object to","It has come to my attention that","I regret to report that","I demand an explanation for"];
+function generate(){
+ const topic=val("topic","topic"),pain=val("pain","pain"),bodyFunction=val("function","function"),episode=val("episode","episode"),character=val("character","character"),target=val("target","target"),fest=val("festivus","festivus");
+ const custom=document.getElementById("custom").value.trim(),severityLevel=document.getElementById("severity").value,abs=document.getElementById("absurdity").value;
+ const who=custom||target,detail=choose(absurd[abs]),scold=choose(severity[severityLevel]),ending=choose(endings);
+ const templates=[
+ `${choose(openings)} ${topic}. It has also aggravated ${pain}, while ${bodyFunction} has chosen this exact moment to become the main event. ${who} is clearly responsible, or at least morally adjacent. This has the energy of “${episode},” with ${character} demanding answers. In the spirit of ${fest}, ${detail} ${scold} ${ending}`,
+ `Let the record show that ${who} has failed us on the matter of ${topic}. Meanwhile, ${pain} has entered the situation as an unsolicited guest star, accompanied by ${bodyFunction}. As ${character} demonstrated in “${episode},” a simple inconvenience can become a matter of principle. ${detail} ${scold} ${ending}`,
+ `My grievance is fourfold: ${topic}; ${pain}; ${bodyFunction}; and the inexplicable confidence of ${who}. “${episode}” warned us about this sort of human behavior, and ${character} would absolutely have something to say. ${fest} has been invoked. ${detail} ${scold} ${ending}`
+ ];
+ document.getElementById("grievance").textContent=choose(templates);
+ document.getElementById("status").textContent="Grievance generated. The Festivus committee has been notified (it has not).";
+}
+document.getElementById("generate").addEventListener("click",generate);
+document.getElementById("copy").addEventListener("click",async()=>{
+ const t=document.getElementById("grievance").textContent;
+ try{await navigator.clipboard.writeText(t);document.getElementById("status").textContent="Copied. Go forth and air it.";}
+ catch(e){document.getElementById("status").textContent="Select the grievance text and copy it manually.";}
+});
+document.getElementById("reset").addEventListener("click",()=>{
+ document.querySelectorAll("select").forEach(s=>s.selectedIndex=0);
+ document.getElementById("absurdity").value="2";
+ document.getElementById("severity").value="irritating";
+ document.getElementById("custom").value="";
+ document.getElementById("grievance").textContent="I have a grievance with the entire concept of “just a quick question.” It has never been quick, and it has never been just one.";
+ document.getElementById("status").textContent="Settings reset. Your grievances remain valid.";
+});
+</script>
+</body></html>
