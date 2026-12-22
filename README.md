@@ -1,2 +1,2 @@
 # Festivus-Grievance-Generator
-When you want to complaint, but don't know what about.
+When you want to complain, but you're just too tired to do it yourself.
